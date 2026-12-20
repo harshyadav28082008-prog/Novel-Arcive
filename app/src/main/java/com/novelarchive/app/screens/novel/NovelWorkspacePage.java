@@ -250,18 +250,27 @@ public class NovelWorkspacePage {
         showManuscript();
 
     } else if (
-            "Characters".equals(section) ||
-            "Locations".equals(section) ||
-            "Notes".equals(section)
-    ) {
-        NovelWorkspaceRecords records =
-                new NovelWorkspaceRecords(activity, novelId);
+        "Characters".equals(section) ||
+        "Locations".equals(section)
+) {
+    NovelWorkspaceRecords records =
+            new NovelWorkspaceRecords(activity, novelId);
 
-        content.addView(
-                records.createSection(section),
-                new LinearLayout.LayoutParams(-1, -2)
-        );
-    }
+    content.addView(
+            records.createSection(section),
+            new LinearLayout.LayoutParams(-1, -2)
+    );
+
+} else if ("Notes".equals(section)) {
+
+    NovelWorkspaceNotes notes =
+            new NovelWorkspaceNotes(activity, novelId);
+
+    content.addView(
+            notes.createSection(),
+            new LinearLayout.LayoutParams(-1, -1)
+    );
+}
 }
 
     // ---------------------------------------------------------

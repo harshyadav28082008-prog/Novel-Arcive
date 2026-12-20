@@ -11,7 +11,6 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
@@ -22,6 +21,7 @@ import com.novelarchive.app.screens.universe.UniversePage;
 import com.novelarchive.app.screens.novel.NovelPage;
 import com.novelarchive.app.screens.novel.NovelWorkspacePage;
 import com.novelarchive.app.screens.universe.UniverseDetailPage;
+import com.novelarchive.app.screens.calendar.CalendarPage;
 import com.novelarchive.app.utils.AppColors;
 import com.novelarchive.app.utils.UiHelper;
 
@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private NovelPage novelPage;
     private UniverseDetailPage universeDetailPage;
     private NovelWorkspacePage novelWorkspacePage;
+    private CalendarPage calendarPage;
 
     private OnBackInvokedCallback backCallback;
 
@@ -162,12 +163,8 @@ public class MainActivity extends Activity {
             showUniversePage();
         } else if ("Novel".equals(destination)) {
             showNovelPage();
-        } else {
-            Toast.makeText(
-                    this,
-                    destination + " module is not available yet.",
-                    Toast.LENGTH_SHORT
-            ).show();
+        } else if ("Calendar".equals(destination)) {
+            showCalendarPage();
         }
 
         refreshNavigation();
@@ -226,6 +223,22 @@ public class MainActivity extends Activity {
         pageContainer.removeAllViews();
         pageContainer.addView(
                 novelPage.createView(),
+                new FrameLayout.LayoutParams(-1, -1)
+        );
+
+        refreshNavigation();
+    }
+
+    public void showCalendarPage() {
+        currentPage = "Calendar";
+        workspaceOpen = false;
+        novelWorkspacePage = null;
+
+        calendarPage = new CalendarPage(this);
+
+        pageContainer.removeAllViews();
+        pageContainer.addView(
+                calendarPage.createView(),
                 new FrameLayout.LayoutParams(-1, -1)
         );
 
@@ -323,7 +336,8 @@ public class MainActivity extends Activity {
         }
 
         if ("Novel".equals(currentPage)
-                || "Universe".equals(currentPage)) {
+                || "Universe".equals(currentPage)
+                || "Calendar".equals(currentPage)) {
             showHomePage();
             return;
         }

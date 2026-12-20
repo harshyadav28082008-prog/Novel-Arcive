@@ -6,7 +6,7 @@ public final class DatabaseContract {
     private DatabaseContract() {}
 
     public static final String DATABASE_NAME = "novel_archive.db";
-    public static final int DATABASE_VERSION = 2;
+    public static final int DATABASE_VERSION = 4;
 
     public static final String ID = "id";
     public static final String TITLE = "title";
@@ -23,11 +23,17 @@ public final class DatabaseContract {
 
         public static final String UNIVERSES = "universes";
         public static final String LOCATIONS = "locations";
-
         public static final String CHARACTERS = "characters";
 
         public static final String NAME_ENTRIES = "name_entries";
         public static final String NAME_USAGES = "name_usages";
+
+        public static final String CALENDARS = "calendars";
+        public static final String CALENDAR_MONTHS = "calendar_months";
+        public static final String CALENDAR_WEEKDAYS = "calendar_weekdays";
+        public static final String CALENDAR_SPECIAL_DAYS = "calendar_special_days";
+        public static final String CALENDAR_CONVERSION_LINKS = "calendar_conversion_links";
+        public static final String CALENDAR_CONVERSION_ANCHORS = "calendar_conversion_anchors";
 
         public static final String TIMELINE_EVENTS = "timeline_events";
 
@@ -56,6 +62,22 @@ public final class DatabaseContract {
 
         public static final String APP_SETTINGS = "app_settings";
         public static final String DATABASE_METADATA = "database_metadata";
+    }
+
+    public static final class CalendarTypes {
+        public static final String GREGORIAN = "GREGORIAN";
+        public static final String CUSTOM = "CUSTOM";
+    }
+
+    public static final class CalendarScopes {
+        public static final String GENERAL = "GENERAL";
+        public static final String UNIVERSE = "UNIVERSE";
+        public static final String NOVEL = "NOVEL";
+    }
+
+    public static final class ConversionTypes {
+        public static final String ABSOLUTE_DAY = "ABSOLUTE_DAY";
+        public static final String MANUAL_ANCHORS = "MANUAL_ANCHORS";
     }
 
     public static final class EntityTypes {

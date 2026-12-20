@@ -21,7 +21,6 @@ public class DatabaseManager extends SQLiteOpenHelper {
     public static synchronized DatabaseManager getInstance(
             Context context
     ) {
-
         if (instance == null) {
             instance = new DatabaseManager(context);
         }
@@ -32,7 +31,6 @@ public class DatabaseManager extends SQLiteOpenHelper {
     @Override
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
-
         db.setForeignKeyConstraintsEnabled(true);
     }
 
@@ -45,15 +43,26 @@ public class DatabaseManager extends SQLiteOpenHelper {
             DatabaseSchema.createAll(db);
 
             db.execSQL(
+                    "INSERT INTO calendars " +
+                    "(name, description, color, is_default, " +
+                    "scope_type, scope_id, calendar_type, is_main) " +
+                    "VALUES ('General', 'Default calendar', '#D6A64B', " +
+                    "1, 'GENERAL', 0, 'GREGORIAN', 1)"
+            );
+
+            db.execSQL(
                     "INSERT INTO showcase_settings " +
                     "(id, showcase_mode, personal_message) " +
                     "VALUES (1, 'default', '')"
             );
 
             db.execSQL(
-                    "INSERT INTO database_metadata " +
+                    "INSERT OR REPLACE INTO database_metadata " +
                     "(metadata_key, metadata_value) " +
-                    "VALUES ('schema_version', '1')"
+                    "VALUES ('schema_version', ?)",
+                    new Object[]{
+                            String.valueOf(DatabaseContract.DATABASE_VERSION)
+                    }
             );
 
             db.setTransactionSuccessful();
@@ -80,10 +89,10 @@ public class DatabaseManager extends SQLiteOpenHelper {
             );
 
             db.execSQL(
-                    "UPDATE database_metadata " +
-                    "SET metadata_value = ? " +
-                    "WHERE metadata_key = 'schema_version'",
-                    new String[]{String.valueOf(newVersion)}
+                    "INSERT OR REPLACE INTO database_metadata " +
+                    "(metadata_key, metadata_value) " +
+                    "VALUES ('schema_version', ?)",
+                    new Object[]{String.valueOf(newVersion)}
             );
 
             db.setTransactionSuccessful();
